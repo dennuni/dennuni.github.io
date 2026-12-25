@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Components - Cah Gabut's Journey</title>
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <div class="wallpaper-layer" aria-hidden="true"></div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="../../index.html" class="brand">Cah Gabut's <span>Journey</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../../index.html" data-i18n="nav_home">Home</a>
+        <a href="../electronic.html" class="active" data-i18n="nav_elec">Elektronik</a>
+        <a href="../control-system.html" data-i18n="nav_ctrl">Sistem Kontrol</a>
+        <a href="../ong.html" data-i18n="nav_ong">Oil & Gas</a>
+        <a href="../travel.html" data-i18n="nav_travel">Travel</a>
+      </nav>
+      <div class="nav-controls">
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="id">ID</option>
+          <option value="en">EN</option>
+          <option value="ja">JP</option>
+        </select>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">☀️</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <a href="../electronic.html" class="back-link" data-i18n="elec_back">← Kembali ke Elektronik</a>
+    <div class="page-header">
+      <img src="../../assets/electronic.svg" alt="Electronic" />
+      <div>
+        <h1 data-i18n="elec_sub1_title">1. Dasar Rangkaian & Komponen</h1>
+        <p data-i18n="elec_sub1_lead">Pembatas arus, penyimpanan energi, dan pensaklaran sinyal.</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <span data-i18n="elec_sub1_p1_tag">Resistor & Divider</span>
+        <h3 data-i18n="elec_sub1_p1_h">Hukum Ohm & Pembagi Tegangan</h3>
+        <p data-i18n="elec_sub1_p1_b">Perhatikan toleransi, rating daya (W), dan impedansi sumber saat membaca ADC.</p>
+      </div>
+      <div class="timeline-item">
+        <span data-i18n="elec_sub1_p2_tag">Kapasitor</span>
+        <h3 data-i18n="elec_sub1_p2_h">MLCC vs Elektrolit</h3>
+        <p data-i18n="elec_sub1_p2_b">MLCC (X7R/C0G) cocok untuk frekuensi tinggi; elektrolit untuk bulk smoothing.</p>
+      </div>
+      <div class="timeline-item">
+        <span data-i18n="elec_sub1_p3_tag">Dioda & Zener</span>
+        <h3 data-i18n="elec_sub1_p3_h">Penyearah & Clamping</h3>
+        <p data-i18n="elec_sub1_p3_b">Melindungi input dari lonjakan balik induktif (flyback) dan referensi tegangan.</p>
+      </div>
+      <div class="timeline-item">
+        <span data-i18n="elec_sub1_p4_tag">BJT & MOSFET</span>
+        <h3 data-i18n="elec_sub1_p4_h">Switching & Rds(on)</h3>
+        <p data-i18n="elec_sub1_p4_b">Gunakan logic-level MOSFET dengan gate resistor untuk menekan ringing saat PWM.</p>
+      </div>
+      <div class="timeline-item">
+        <span data-i18n="elec_sub1_p5_tag">Skematik</span>
+        <h3 data-i18n="elec_sub1_p5_h">Konvensi Aliran Sinyal</h3>
+        <p data-i18n="elec_sub1_p5_b">Susun input di kiri, proses di tengah, output di kanan, dan beri label net yang jelas.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><p data-i18n="footer_text">&copy; 2026 Cah Gabut
+    </div>p></div>
+  </footer>
+  <script src="../../app.js"></script>
+</body>
+</html>

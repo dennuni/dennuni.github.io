@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Journey</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="wallpaper-layer" aria-hidden="true"></div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="index.html" class="brand">Cah Gabut's <span>Journey</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="active" data-i18n="nav_home">Home</a>
+        <a href="pages/electronic.html" data-i18n="nav_elec">Electronics</a>
+        <a href="pages/control-system.html" data-i18n="nav_ctrl">Control Systems</a>
+        <a href="pages/ong.html" data-i18n="nav_ong">Oil & Gas</a>
+        <a href="pages/travel.html" data-i18n="nav_travel">Travel</a>
+      </nav>
+      <div class="nav-controls">
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="id">ID</option>
+          <option value="en">EN</option>
+          <option value="ja">JP</option>
+        </select>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">☀️</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 data-i18n="hero_title">Sedikit Perjalanan</h1>
+      <p data-i18n="hero_desc">Hanya Sebuah Ekpresi hobi dibidang Elektronik, Sistem Kontrol, Oil & Gas, serta Traveling.</p>
+    </section>
+
+    <section class="journey-grid">
+      <a href="pages/electronic.html" class="card">
+        <div class="card-icon"><img src="assets/electronic.svg" alt="Electronic Icon" /></div>
+        <h2 data-i18n="card_elec_title">Elektronik</h2>
+        <p data-i18n="card_elec_desc">Eksplorasi rangkaian, mikrokontroler, sensor, dan perakitan perangkat keras.</p>
+        <span class="card-link" data-i18n="view_more">Lihat selengkapnya →</span>
+      </a>
+
+      <a href="pages/control-system.html" class="card">
+        <div class="card-icon"><img src="assets/control-system.svg" alt="Control System Icon" /></div>
+        <h2 data-i18n="card_ctrl_title">Sistem Kontrol</h2>
+        <p data-i18n="card_ctrl_desc">Otomasi industri, PLC, SCADA, PID tuning, dan instrumentasi proses.</p>
+        <span class="card-link" data-i18n="view_more">Lihat selengkapnya →</span>
+      </a>
+
+      <a href="pages/ong.html" class="card">
+        <div class="card-icon"><img src="assets/ong.svg" alt="Oil and Gas Icon" /></div>
+        <h2 data-i18n="card_ong_title">Oil & Gas (ONG)</h2>
+        <p data-i18n="card_ong_desc">Pengalaman lapangan, keselamatan kerja, dan operasi di industri energi.</p>
+        <span class="card-link" data-i18n="view_more">Lihat selengkapnya →</span>
+      </a>
+
+      <a href="pages/travel.html" class="card">
+        <div class="card-icon"><img src="assets/travel.svg" alt="Travel Icon" /></div>
+        <h2 data-i18n="card_travel_title">Travel</h2>
+        <p data-i18n="card_travel_desc">Catatan perjalanan, destinasi favorit, dan cerita dari berbagai tempat.</p>
+        <span class="card-link" data-i18n="view_more">Lihat selengkapnya →</span>
+      </a>
+
+      <a href="pages/utility.html" class="card">
+        <div class="card-icon"><img src="assets/utility.svg" alt="Utility Icon" /></div>
+        <h2 data-i18n="card_util_title">Utility</h2>
+        <p data-i18n="card_util_desc">Kumpulan alat bantu harian seperti PDF Editor dan utilitas praktis.</p>
+        <span class="card-link" data-i18n="view_more">Lihat selengkapnya →</span>
+      </a>
+      
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><p data-i18n="footer_text">&copy; 2026 Cah Gabut</p></div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

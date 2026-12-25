@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF Editor - Cah Gabut's Journey</title>
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <div class="wallpaper-layer" aria-hidden="true"></div>
+  <canvas id="bgCanvas" data-wallpaper="utility" aria-hidden="true"></canvas>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="../../index.html" class="brand">Cah Gabut's <span>Journey</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../../index.html" data-i18n="nav_home">Home</a>
+        <a href="../electronic.html" data-i18n="nav_elec">Elektronik</a>
+        <a href="../control-system.html" data-i18n="nav_ctrl">Sistem Kontrol</a>
+        <a href="../ong.html" data-i18n="nav_ong">Oil & Gas</a>
+        <a href="../travel.html" data-i18n="nav_travel">Travel</a>
+        <a href="../utility.html" class="active" data-i18n="nav_util">Utility</a>
+      </nav>
+      <div class="nav-controls">
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="id">ID</option>
+          <option value="en">EN</option>
+          <option value="ja">JP</option>
+        </select>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">☀️</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <a href="../utility.html" class="back-link" data-i18n="util_back">← Kembali ke Utility</a>
+
+    <div class="page-header">
+      <img src="../../assets/utility.svg" alt="PDF Editor" />
+      <div>
+        <h1 data-i18n="util_pdf_title">PDF Editor</h1>
+        <p data-i18n="util_pdf_subtitle">Akses BentoPDF Full Package untuk mengolah dokumen PDF.</p>
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <span data-i18n="util_bento_tag">Full Package</span>
+        <h3 data-i18n="util_bento_heading">PDF Editor</h3>
+        <p data-i18n="util_bento_desc">Ganti URL di bawah dengan alamat deployment BentoPDF Full Package milik Anda (misalnya lokal/VPS atau domain sendiri).</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:14px;">
+          <a
+            id="bentoExternalLink"
+            href="https://bentopdf.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="card-link"
+            style="background:var(--surface); border:1px solid var(--accent); padding:10px 16px; border-radius:10px;"
+            data-i18n="util_open_bento"
+          >PDF Editor↗</a>
+          
+        
+      
+
+      <div id="embedWrap" class="timeline-item" style="display:none; padding:0; overflow:hidden;">
+        <iframe
+          id="bentoFrame"
+          src="https://bentopdf.com"
+          title="PDF Editor"
+          style="width:100%; height:72vh; min-height:480px; border:0; display:block;"
+          loading="lazy"
+          referrerpolicy="no-referrer"
+        ></iframe>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><p data-i18n="footer_text">&copy; 2026 Cah Gabut.</p></div>
+  </footer>
+  <script src="../../app.js"></script>
+  <script>
+    (function () {
+      // Ubah ke URL BentoPDF Full Package Anda (misal: "/bento-pdf/" atau "https://pdf.domain-anda.com")
+      const BENTO_FULL_URL = "https://pdf.cah-gabut.com";
+      const link = document.getElementById("bentoExternalLink");
+
+      
+    })();
+  </script>
+</body>
+</html>

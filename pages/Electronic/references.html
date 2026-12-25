@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF References - Cah Gabut's Journey</title>
+  <link rel="stylesheet" href="../../styles.css" />
+</head>
+<body>
+  <div class="wallpaper-layer" aria-hidden="true"></div>
+  <canvas id="bgCanvas" data-wallpaper="electronic" aria-hidden="true"></canvas>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="../../index.html" class="brand">Cah Gabut's <span>Journey</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="../../index.html" data-i18n="nav_home">Home</a>
+        <a href="../electronic.html" class="active" data-i18n="nav_elec">Elektronik</a>
+        <a href="../control-system.html" data-i18n="nav_ctrl">Sistem Kontrol</a>
+        <a href="../ong.html" data-i18n="nav_ong">Oil & Gas</a>
+        <a href="../travel.html" data-i18n="nav_travel">Travel</a>
+        <a href="../utility.html" data-i18n="nav_util">Utility</a>
+      </nav>
+      <div class="nav-controls">
+        <select id="langSelect" class="lang-select" aria-label="Language">
+          <option value="id">ID</option>
+          <option value="en">EN</option>
+          <option value="ja">JP</option>
+        </select>
+        <button id="themeToggle" class="theme-toggle" aria-label="Toggle theme">☀️</button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <a href="../electronic.html" class="back-link" data-i18n="elec_back">← Kembali ke Elektronik</a>
+
+    <div class="page-header">
+      <img src="../../assets/electronic.svg" alt="Electronic References" />
+      <div>
+        <h1 data-i18n="elec_ref_page_title">Referensi PDF Elektronik</h1>
+        <p data-i18n="elec_ref_page_lead">Pratinjau dokumen PDF yang terdaftar di aset beserta masa retensinya.</p>
+      </div>
+    </div>
+
+    <!-- Daftar Link Retensi PDF (dari assets/docs/) -->
+    <section id="pdfRefList" class="timeline"></section>
+
+    <!-- Preview PDF -->
+    <section id="pdfPreviewCard" class="timeline-item" style="display:none; margin-top:24px; padding:0; overflow:hidden;">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px; border-bottom:1px solid var(--border);">
+        <strong id="pdfPreviewTitle">Preview PDF</strong>
+        <button id="closePreviewBtn" type="button" class="theme-toggle">✕</button>
+      </div>
+      <iframe id="pdfPreviewFrame" title="PDF Preview" style="width:100%; height:70vh; min-height:460px; border:0; display:block;"></iframe>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><p data-i18n="footer_text">&copy; 2026 Cah Gabut.</p></div>
+  </footer>
+
+  <script src="../../app.js"></script>
+  <script>
+    (function () {
+      const FALLBACK_DOCS = [
+        {
+          id: "ref-01",
+          title: "Electric Motor Control",
+          file: "../../assets/docs/Sang Hoon Kim - Electric Motor Control DC, AC, and BLDC Motors.pdf",
+          retentionUntil: "2028-12-25",
+          category: "Electric Drive"
+        },
+
+      ];
+
+      const listEl = document.getElementById("pdfRefList");
+      const previewCard = document.getElementById("pdfPreviewCard");
+      const previewFrame = document.getElementById("pdfPreviewFrame");
+      const previewTitle = document.getElementById("pdfPreviewTitle");
+      const closeBtn = document.getElementById("closePreviewBtn");
+
+      function openPreview(item) {
+        if (!previewCard || !previewFrame || !previewTitle) return;
+        previewTitle.textContent = item.title;
+        previewFrame.src = item.file;
+        previewCard.style.display = "block";
+        previewCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function render(docs) {
+        if (!listEl) return;
+        listEl.innerHTML = "";
+
+        docs.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "timeline-item";
+
+          const tag = document.createElement("span");
+          tag.textContent = `${item.category || "PDF"} • Retensi s.d. ${item.retentionUntil || "-"}`;
+
+          const title = document.createElement("h3");
+          title.textContent = item.title;
+
+          const actions = document.createElement("div");
+          actions.style.cssText = "display:flex; gap:12px; flex-wrap:wrap; margin-top:12px;";
+
+          const openLink = document.createElement("a");
+          openLink.href = item.file;
+          openLink.target = "_blank";
+          openLink.rel = "noopener noreferrer";
+          openLink.className = "card-link";
+          openLink.textContent = "Buka PDF ↗";
+
+          const previewBtn = document.createElement("button");
+          previewBtn.type = "button";
+          previewBtn.className = "theme-toggle";
+          previewBtn.textContent = "Preview";
+          previewBtn.addEventListener("click", () => openPreview(item));
+
+          actions.append(openLink, previewBtn);
+          card.append(tag, title, actions);
+          listEl.appendChild(card);
+        });
+      }
+
+      async function loadManifest() {
+        let docs = FALLBACK_DOCS;
+        try {
+          const res = await fetch("../../assets/docs/pdf-references.json", { cache: "no-store" });
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          if (Array.isArray(data) && data.length) docs = data;
+        } catch (_) {
+          docs = FALLBACK_DOCS;
+        }
+        render(docs);
+      }
+
+      if (closeBtn && previewCard && previewFrame) {
+        closeBtn.addEventListener("click", () => {
+          previewFrame.src = "";
+          previewCard.style.display = "none";
+        });
+      }
+
+      loadManifest();
+    })();
+  </script>
+</body>
+</html>
